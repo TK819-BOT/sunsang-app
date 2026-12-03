@@ -1,1 +1,12 @@
-{}
+{
+  "전체/기타 항구": [
+    {
+      "name": "assets",
+      "url": "https://assets.sunsang24.com/"
+    },
+    {
+      "name": "imga",
+      "url": "https://imga.sunsang24.com/"
+    }
+  ]
+}
