@@ -1,5 +1,9 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나만의 선상24 출조 & 취소표 대시보드</title>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 선상24 출조 대시보드</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; background: #f0f4f8; margin: 0; padding: 16px; color: #1e293b; }
     .container { max-width: 600px; margin: 0 auto; }
@@ -7,9 +11,10 @@
     .sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
     .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
     .section-title { font-size: 14px; font-weight: bold; color: #334155; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .input-group { display: flex; flex-direction: column; gap: 8px; }
-    select, input { padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; width: 100%; box-sizing: border-box; }
-    button { padding: 11px 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .input-group { display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 12px; font-weight: bold; color: #475569; margin-bottom: -6px; }
+    select, input { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; width: 100%; box-sizing: border-box; color: #0f172a; }
+    button { padding: 12px 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
     .btn-add { background: #0284c7; color: #fff; margin-top: 4px; }
     .btn-search { background: #f1f5f9; color: #0284c7; border: 1px solid #bae6fd; font-size: 12px; padding: 6px 10px; text-decoration: none; border-radius: 6px; font-weight: bold; }
     .btn-go { background: #10b981; color: #fff; text-decoration: none; display: inline-block; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; }
@@ -19,40 +24,82 @@
     .ship-title { font-weight: bold; font-size: 16px; }
     .ship-region { font-size: 12px; color: #64748b; margin-top: 2px; }
     .ship-date { font-size: 13px; color: #0284c7; margin-top: 4px; font-weight: 600; }
-    .badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
-    .divider { text-align: center; font-size: 12px; color: #94a3b8; margin: 6px 0; }
+    .helper-text { font-size: 12px; color: #64748b; background: #f8fafc; padding: 8px 10px; border-radius: 6px; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🎣 나만의 선상24 출조 대시보드</h1>
-    <div class="sub">지역·선사 선택 및 실시간 예약창 바로가기</div>
+    <div class="sub">국내 항구별 선사 선택 및 실시간 예약창 바로가기</div>
 
     <div class="card">
       <div class="section-title">
-        <span>1. 지역 및 선사 선택</span>
-        <a class="btn-search" href="https://www.sunsang24.com/" target="_blank">🔍 선상24에서 배 찾기</a>
+        <span>출조 일정 등록</span>
+        <a class="btn-search" href="https://www.sunsang24.com/" target="_blank">🔍 선상24 전체 검색</a>
       </div>
       
       <div class="input-group">
-        <select id="regionSelect" onchange="updateShipOptions()">
-          <option value="">-- 출조 지역을 선택하세요 --</option>
-          <option value="taean">충남 태안권 (영목·안흥·신진도)</option>
-          <option value="hongseong">충남 보령·홍성권 (오천·남당)</option>
-          <option value="goseong">강원 고성·속초권 (대진·거진)</option>
-          <option value="direct">직접 주소 붙여넣기 (목록에 없는 배)</option>
+        <label>1. 출조 항구 선택</label>
+        <select id="portSelect">
+          <option value="">-- 항구를 선택하세요 --</option>
+          <optgroup label="서해권 (인천·경기·충남)">
+            <option value="인천 연안부두">인천 연안부두</option>
+            <option value="인천 영흥도(진두항)">인천 영흥도(진두항)</option>
+            <option value="화성 전곡항">화성 전곡항</option>
+            <option value="당진 장고항">당진 장고항</option>
+            <option value="태안 신진도항">태안 신진도항</option>
+            <option value="태안 안흥항">태안 안흥항</option>
+            <option value="태안 영목항">태안 영목항</option>
+            <option value="태안 마검포항">태안 마검포항</option>
+            <option value="태안 모항항">태안 모항항</option>
+            <option value="홍성 남당항">홍성 남당항</option>
+            <option value="보령 오천항">보령 오천항</option>
+            <option value="보령 무창포항">보령 무창포항</option>
+            <option value="보령 대천항">보령 대천항</option>
+            <option value="서천 홍원항">서천 홍원항</option>
+            <option value="서천 마량진항">서천 마량진항</option>
+          </optgroup>
+          <optgroup label="서남해권 (전북·전남)">
+            <option value="군산 비응항">군산 비응항</option>
+            <option value="군산 야미도항">군산 야미도항</option>
+            <option value="부안 격포항">부안 격포항</option>
+            <option value="목포 북항">목포 북항</option>
+            <option value="진도 서망항">진도 서망항</option>
+            <option value="완도항">완도항</option>
+            <option value="고흥 녹동항">고흥 녹동항</option>
+            <option value="여수 국동항">여수 국동항</option>
+            <option value="여수 돌산항">여수 돌산항</option>
+          </optgroup>
+          <optgroup label="남해·동해·제주권">
+            <option value="사천 삼천포항">사천 삼천포항</option>
+            <option value="통영항">통영항</option>
+            <option value="거제 지세포항">거제 지세포항</option>
+            <option value="부산 다대포항">부산 다대포항</option>
+            <option value="울산 방어진항">울산 방어진항</option>
+            <option value="포항 구룡포항">포항 구룡포항</option>
+            <option value="울진 후포항">울진 후포항</option>
+            <option value="강릉 주문진항">강릉 주문진항</option>
+            <option value="속초 동명항">속초 동명항</option>
+            <option value="고성 거진항">고성 거진항</option>
+            <option value="고성 대진항">고성 대진항</option>
+            <option value="제주 도두항">제주 도두항</option>
+          </optgroup>
         </select>
 
-        <select id="shipSelect" onchange="fillShipInfo()">
-          <option value="">-- 먼저 지역을 선택하세요 --</option>
+        <label>2. 해당 항구 선사 선택</label>
+        <select id="shipSelect">
+          <option value="">-- 먼저 위에서 항구를 선택하세요 --</option>
         </select>
 
-        <div id="directBox" style="display:none; flex-direction:column; gap:8px;">
+        <div id="directBox" style="display:none; flex-direction:column; gap:8px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+          <div class="helper-text">💡 위 <b>[선상24 전체 검색]</b>에서 배를 찾은 뒤 주소를 붙여넣으면, 다음부터 이 항구 목록에 자동으로 저장됩니다.</div>
           <input type="text" id="customName" placeholder="선사명 입력 (예: 대진빅토리호)" />
-          <input type="text" id="customUrl" placeholder="선상24 주소 붙여넣기 (https://...sunsang24.com/)" />
+          <input type="url" id="customUrl" placeholder="선사 주소 붙여넣기 (https://...sunsang24.com/)" />
         </div>
 
+        <label>3. 출조 희망 날짜</label>
         <input type="date" id="targetDate" />
+
         <button class="btn-add" onclick="addShip()">+ 내 출조 목록에 추가</button>
       </div>
     </div>
@@ -61,110 +108,158 @@
   </div>
 
   <script>
-    // 자주 가는 지역별 선사 데이터베이스 (원하는 배를 여기에 계속 추가할 수 있습니다)
-    const SHIP_DB = {
-      taean: [
-        { name: "태안 영목항 제우스호", url: "https://zeus.sunsang24.com/" },
-        { name: "태안 안흥항 뉴신정호", url: "https://newsinjung.sunsang24.com/" },
-        { name: "태안 신진도항 프린스호", url: "https://prince.sunsang24.com/" }
+    // 기본 등록된 항구별 선사 목록 (확인된 실제 선상24 주소)
+    const DEFAULT_PORT_SHIPS = {
+      "고성 대진항": [
+        { name: "고성 승리호 (대진빅토리호)", url: "https://daejinvictory.sunsang24.com/" }
       ],
-      hongseong: [
-        { name: "오천항 루비호", url: "https://ruby.sunsang24.com/" },
-        { name: "오천항 힐링호", url: "https://healing.sunsang24.com/" }
+      "태안 영목항": [
+        { name: "영목항 제우스호", url: "https://zeus.sunsang24.com/" }
       ],
-      goseong: [
-        { name: "고성 대진항 승리호 (대진빅토리호)", url: "https://daejinvictory.sunsang24.com/" },
-        { name: "고성 거진항 해맞이호", url: "https://haemaji.sunsang24.com/" }
+      "보령 오천항": [
+        { name: "오천항 루비호", url: "https://ruby.sunsang24.com/" }
       ]
     };
 
-    const REGION_NAMES = {
-      taean: "충남 태안권",
-      hongseong: "충남 보령·홍성권",
-      goseong: "강원 고성·속초권",
-      direct: "직접 등록"
-    };
-
-    const defaultShips = [
-      { region: "강원 고성·속초권", name: "고성 대진항 승리호 (대진빅토리호)", url: "https://daejinvictory.sunsang24.com/", date: "2026-12-25" }
-    ];
-
-    function updateShipOptions() {
-      const region = document.getElementById("regionSelect").value;
-      const shipSelect = document.getElementById("shipSelect");
-      const directBox = document.getElementById("directBox");
-
-      shipSelect.innerHTML = "";
-      if (region === "direct") {
-        shipSelect.style.display = "none";
-        directBox.style.display = "flex";
-        return;
-      } else {
-        shipSelect.style.display = "block";
-        directBox.style.display = "none";
+    // 사용자가 직접 추가한 항구별 선사 DB 불러오기
+    function getPortShipsDB() {
+      const customDB = JSON.parse(localStorage.getItem("custom_port_ships_db")) || {};
+      const merged = JSON.parse(JSON.stringify(DEFAULT_PORT_SHIPS));
+      for (const port in customDB) {
+        if (!merged[port]) merged[port] = [];
+        customDB[port].forEach(item => {
+          if (!merged[port].some(s => s.url === item.url)) {
+            merged[port].push(item);
+          }
+        });
       }
-
-      if (!region || !SHIP_DB[region]) {
-        shipSelect.innerHTML = '<option value="">-- 먼저 지역을 선택하세요 --</option>';
-        return;
-      }
-
-      shipSelect.innerHTML = '<option value="">-- 배 이름을 선택하세요 --</option>';
-      SHIP_DB[region].forEach((ship, idx) => {
-        shipSelect.innerHTML += `<option value="${idx}">${ship.name}</option>`;
-      });
+      return merged;
     }
 
+    const portSelect = document.getElementById("portSelect");
+    const shipSelect = document.getElementById("shipSelect");
+    const directBox = document.getElementById("directBox");
+
+    // 모바일·PC 모두 확실히 동작하도록 이벤트 리스너 등록
+    portSelect.addEventListener("change", function() {
+      const port = this.value;
+      const db = getPortShipsDB();
+      shipSelect.innerHTML = "";
+      directBox.style.display = "none";
+
+      if (!port) {
+        shipSelect.innerHTML = '<option value="">-- 먼저 위에서 항구를 선택하세요 --</option>';
+        return;
+      }
+
+      const ships = db[port] || [];
+      shipSelect.innerHTML = '<option value="">-- 배 이름을 선택하세요 --</option>';
+      ships.forEach((ship, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = ship.name;
+        shipSelect.appendChild(opt);
+      });
+
+      // 맨 아래에 새 선사 등록 옵션 항상 추가
+      const addOpt = document.createElement("option");
+      addOpt.value = "NEW_SHIP";
+      addOpt.textContent = "+ 이 항구에 새 배 등록하기 (직접 입력)";
+      shipSelect.appendChild(addOpt);
+
+      // 등록된 배가 하나도 없으면 바로 입력창 열어주기
+      if (ships.length === 0) {
+        shipSelect.value = "NEW_SHIP";
+        directBox.style.display = "flex";
+      }
+    });
+
+    shipSelect.addEventListener("change", function() {
+      if (this.value === "NEW_SHIP") {
+        directBox.style.display = "flex";
+      } else {
+        directBox.style.display = "none";
+      }
+    });
+
+    const defaultMyList = [
+      { port: "고성 대진항", name: "고성 승리호 (대진빅토리호)", url: "https://daejinvictory.sunsang24.com/", date: "2026-12-25" }
+    ];
+
     function addShip() {
-      const regionKey = document.getElementById("regionSelect").value;
+      const port = portSelect.value;
+      const shipVal = shipSelect.value;
       const date = document.getElementById("targetDate").value;
+
+      if (!port) return alert("1번에서 출조 항구를 먼저 선택해 주세요!");
+      if (shipVal === "") return alert("2번에서 배 이름을 선택해 주세요!");
+
       let name = "";
       let url = "";
 
-      if (!regionKey) return alert("지역을 먼저 선택해 주세요!");
-
-      if (regionKey === "direct") {
+      if (shipVal === "NEW_SHIP") {
         name = document.getElementById("customName").value.trim();
         url = document.getElementById("customUrl").value.trim();
         if (!name || !url) return alert("선사명과 선상24 주소를 모두 입력해 주세요!");
+        if (!url.startsWith("http")) url = "https://" + url;
+
+        // 해당 항구의 선사 드롭다운 목록에도 영구 저장
+        const customDB = JSON.parse(localStorage.getItem("custom_port_ships_db")) || {};
+        if (!customDB[port]) customDB[port] = [];
+        customDB[port].push({ name, url });
+        localStorage.setItem("custom_port_ships_db", JSON.stringify(customDB));
       } else {
-        const shipIdx = document.getElementById("shipSelect").value;
-        if (shipIdx === "") return alert("배 이름을 선택해 주세요!");
-        const selected = SHIP_DB[regionKey][shipIdx];
+        const db = getPortShipsDB();
+        const selected = db[port][Number(shipVal)];
         name = selected.name;
         url = selected.url;
       }
 
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_ships_v2")) || defaultShips;
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
       saved.push({
-        region: REGION_NAMES[regionKey],
+        port: port,
         name: name,
         url: url,
         date: date || "날짜 미지정"
       });
-      localStorage.setItem("my_sunsang24_ships_v2", JSON.stringify(saved));
+      localStorage.setItem("my_sunsang24_list_v3", JSON.stringify(saved));
+
+      document.getElementById("customName").value = "";
+      document.getElementById("customUrl").value = "";
       loadShips();
+      // 드롭다운 목록 갱신
+      portSelect.dispatchEvent(new Event("change"));
     }
 
     function deleteShip(index) {
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_ships_v2")) || defaultShips;
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
       saved.splice(index, 1);
-      localStorage.setItem("my_sunsang24_ships_v2", JSON.stringify(saved));
+      localStorage.setItem("my_sunsang24_list_v3", JSON.stringify(saved));
       loadShips();
     }
 
     function loadShips() {
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_ships_v2")) || defaultShips;
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
       const listEl = document.getElementById("shipList");
       listEl.innerHTML = "";
       saved.forEach((ship, index) => {
         listEl.innerHTML += `
           <div class="ship-item">
             <div>
-              <div class="ship-region">${ship.region}</div>
+              <div class="ship-region">⚓ ${ship.port}</div>
               <div class="ship-title">${ship.name}</div>
               <div class="ship-date">🎯 목표일: ${ship.date}</div>
             </div>
             <div style="display:flex; gap:6px;">
               <a class="btn-go" href="${ship.url}" target="_blank">예약창</a>
               <button class="btn-del" onclick="deleteShip(${index})">삭제</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    loadShips();
+  </script>
+</body>
+</html>
