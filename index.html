@@ -24,78 +24,27 @@
     .ship-title { font-weight: bold; font-size: 16px; }
     .ship-region { font-size: 12px; color: #64748b; margin-top: 2px; }
     .ship-date { font-size: 13px; color: #0284c7; margin-top: 4px; font-weight: 600; }
-    .helper-text { font-size: 12px; color: #64748b; background: #f8fafc; padding: 8px 10px; border-radius: 6px; line-height: 1.4; }
+    .status-bar { font-size: 12px; color: #059669; background: #ecfdf5; padding: 6px 10px; border-radius: 6px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🎣 나만의 선상24 출조 대시보드</h1>
-    <div class="sub">국내 항구별 선사 선택 및 실시간 예약창 바로가기</div>
+    <div class="sub">선상24 전체 선사 자동 동기화 목록</div>
 
     <div class="card">
-      <div class="section-title">
-        <span>출조 일정 등록</span>
-        <a class="btn-search" href="https://www.sunsang24.com/" target="_blank">🔍 선상24 전체 검색</a>
-      </div>
-      
+      <div id="syncStatus" class="status-bar">⏳ 선상24 전체 선사 목록을 불러오는 중...</div>
+
       <div class="input-group">
         <label>1. 출조 항구 선택</label>
         <select id="portSelect">
-          <option value="">-- 항구를 선택하세요 --</option>
-          <optgroup label="서해권 (인천·경기·충남)">
-            <option value="인천 연안부두">인천 연안부두</option>
-            <option value="인천 영흥도(진두항)">인천 영흥도(진두항)</option>
-            <option value="화성 전곡항">화성 전곡항</option>
-            <option value="당진 장고항">당진 장고항</option>
-            <option value="태안 신진도항">태안 신진도항</option>
-            <option value="태안 안흥항">태안 안흥항</option>
-            <option value="태안 영목항">태안 영목항</option>
-            <option value="태안 마검포항">태안 마검포항</option>
-            <option value="태안 모항항">태안 모항항</option>
-            <option value="홍성 남당항">홍성 남당항</option>
-            <option value="보령 오천항">보령 오천항</option>
-            <option value="보령 무창포항">보령 무창포항</option>
-            <option value="보령 대천항">보령 대천항</option>
-            <option value="서천 홍원항">서천 홍원항</option>
-            <option value="서천 마량진항">서천 마량진항</option>
-          </optgroup>
-          <optgroup label="서남해권 (전북·전남)">
-            <option value="군산 비응항">군산 비응항</option>
-            <option value="군산 야미도항">군산 야미도항</option>
-            <option value="부안 격포항">부안 격포항</option>
-            <option value="목포 북항">목포 북항</option>
-            <option value="진도 서망항">진도 서망항</option>
-            <option value="완도항">완도항</option>
-            <option value="고흥 녹동항">고흥 녹동항</option>
-            <option value="여수 국동항">여수 국동항</option>
-            <option value="여수 돌산항">여수 돌산항</option>
-          </optgroup>
-          <optgroup label="남해·동해·제주권">
-            <option value="사천 삼천포항">사천 삼천포항</option>
-            <option value="통영항">통영항</option>
-            <option value="거제 지세포항">거제 지세포항</option>
-            <option value="부산 다대포항">부산 다대포항</option>
-            <option value="울산 방어진항">울산 방어진항</option>
-            <option value="포항 구룡포항">포항 구룡포항</option>
-            <option value="울진 후포항">울진 후포항</option>
-            <option value="강릉 주문진항">강릉 주문진항</option>
-            <option value="속초 동명항">속초 동명항</option>
-            <option value="고성 거진항">고성 거진항</option>
-            <option value="고성 대진항">고성 대진항</option>
-            <option value="제주 도두항">제주 도두항</option>
-          </optgroup>
+          <option value="">-- 목록 로딩 중 --</option>
         </select>
 
-        <label>2. 해당 항구 선사 선택</label>
+        <label>2. 해당 항구 등록 선사 선택</label>
         <select id="shipSelect">
           <option value="">-- 먼저 위에서 항구를 선택하세요 --</option>
         </select>
-
-        <div id="directBox" style="display:none; flex-direction:column; gap:8px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
-          <div class="helper-text">💡 위 <b>[선상24 전체 검색]</b>에서 배를 찾은 뒤 주소를 붙여넣으면, 다음부터 이 항구 목록에 자동으로 저장됩니다.</div>
-          <input type="text" id="customName" placeholder="선사명 입력 (예: 대진빅토리호)" />
-          <input type="url" id="customUrl" placeholder="선사 주소 붙여넣기 (https://...sunsang24.com/)" />
-        </div>
 
         <label>3. 출조 희망 날짜</label>
         <input type="date" id="targetDate" />
@@ -108,78 +57,50 @@
   </div>
 
   <script>
-    // 기본 등록된 항구별 선사 목록 (확인된 실제 선상24 주소)
-    const DEFAULT_PORT_SHIPS = {
-      "고성 대진항": [
-        { name: "고성 승리호 (대진빅토리호)", url: "https://daejinvictory.sunsang24.com/" }
-      ],
-      "태안 영목항": [
-        { name: "영목항 제우스호", url: "https://zeus.sunsang24.com/" }
-      ],
-      "보령 오천항": [
-        { name: "오천항 루비호", url: "https://ruby.sunsang24.com/" }
-      ]
-    };
-
-    // 사용자가 직접 추가한 항구별 선사 DB 불러오기
-    function getPortShipsDB() {
-      const customDB = JSON.parse(localStorage.getItem("custom_port_ships_db")) || {};
-      const merged = JSON.parse(JSON.stringify(DEFAULT_PORT_SHIPS));
-      for (const port in customDB) {
-        if (!merged[port]) merged[port] = [];
-        customDB[port].forEach(item => {
-          if (!merged[port].some(s => s.url === item.url)) {
-            merged[port].push(item);
-          }
-        });
-      }
-      return merged;
-    }
-
+    let SHIPS_DB = {};
     const portSelect = document.getElementById("portSelect");
     const shipSelect = document.getElementById("shipSelect");
-    const directBox = document.getElementById("directBox");
+    const statusEl = document.getElementById("syncStatus");
 
-    // 모바일·PC 모두 확실히 동작하도록 이벤트 리스너 등록
+    // 로봇이 수집한 ships.json 자동 불러오기
+    async function initShipsDB() {
+      try {
+        const res = await fetch("./ships.json?t=" + Date.now());
+        if (!res.ok) throw new Error("ships.json 아직 미생성");
+        SHIPS_DB = await res.json();
+        const ports = Object.keys(SHIPS_DB);
+        const totalShips = ports.reduce((acc, p) => acc + SHIPS_DB[p].length, 0);
+
+        statusEl.textContent = `✅ 자동 동기화 완료: 총 ${ports.length}개 항구 / ${totalShips}척 로드됨`;
+        portSelect.innerHTML = '<option value="">-- 항구를 선택하세요 --</option>';
+        ports.forEach(port => {
+          const opt = document.createElement("option");
+          opt.value = port;
+          opt.textContent = `${port} (${SHIPS_DB[port].length}척)`;
+          portSelect.appendChild(opt);
+        });
+      } catch (e) {
+        statusEl.style.background = "#fef3c7";
+        statusEl.style.color = "#b45309";
+        statusEl.textContent = "⚠️ GitHub Actions에서 'Sync Sunsang24 Ships'를 1회 실행해 주세요.";
+        portSelect.innerHTML = '<option value="">-- 먼저 목록 동기화를 실행하세요 --</option>';
+      }
+    }
+
     portSelect.addEventListener("change", function() {
       const port = this.value;
-      const db = getPortShipsDB();
       shipSelect.innerHTML = "";
-      directBox.style.display = "none";
-
-      if (!port) {
+      if (!port || !SHIPS_DB[port]) {
         shipSelect.innerHTML = '<option value="">-- 먼저 위에서 항구를 선택하세요 --</option>';
         return;
       }
-
-      const ships = db[port] || [];
       shipSelect.innerHTML = '<option value="">-- 배 이름을 선택하세요 --</option>';
-      ships.forEach((ship, idx) => {
+      SHIPS_DB[port].forEach((ship, idx) => {
         const opt = document.createElement("option");
         opt.value = idx;
         opt.textContent = ship.name;
         shipSelect.appendChild(opt);
       });
-
-      // 맨 아래에 새 선사 등록 옵션 항상 추가
-      const addOpt = document.createElement("option");
-      addOpt.value = "NEW_SHIP";
-      addOpt.textContent = "+ 이 항구에 새 배 등록하기 (직접 입력)";
-      shipSelect.appendChild(addOpt);
-
-      // 등록된 배가 하나도 없으면 바로 입력창 열어주기
-      if (ships.length === 0) {
-        shipSelect.value = "NEW_SHIP";
-        directBox.style.display = "flex";
-      }
-    });
-
-    shipSelect.addEventListener("change", function() {
-      if (this.value === "NEW_SHIP") {
-        directBox.style.display = "flex";
-      } else {
-        directBox.style.display = "none";
-      }
     });
 
     const defaultMyList = [
@@ -188,58 +109,33 @@
 
     function addShip() {
       const port = portSelect.value;
-      const shipVal = shipSelect.value;
+      const shipIdx = shipSelect.value;
       const date = document.getElementById("targetDate").value;
 
-      if (!port) return alert("1번에서 출조 항구를 먼저 선택해 주세요!");
-      if (shipVal === "") return alert("2번에서 배 이름을 선택해 주세요!");
+      if (!port) return alert("1번에서 항구를 먼저 선택해 주세요!");
+      if (shipIdx === "") return alert("2번에서 배 이름을 선택해 주세요!");
 
-      let name = "";
-      let url = "";
-
-      if (shipVal === "NEW_SHIP") {
-        name = document.getElementById("customName").value.trim();
-        url = document.getElementById("customUrl").value.trim();
-        if (!name || !url) return alert("선사명과 선상24 주소를 모두 입력해 주세요!");
-        if (!url.startsWith("http")) url = "https://" + url;
-
-        // 해당 항구의 선사 드롭다운 목록에도 영구 저장
-        const customDB = JSON.parse(localStorage.getItem("custom_port_ships_db")) || {};
-        if (!customDB[port]) customDB[port] = [];
-        customDB[port].push({ name, url });
-        localStorage.setItem("custom_port_ships_db", JSON.stringify(customDB));
-      } else {
-        const db = getPortShipsDB();
-        const selected = db[port][Number(shipVal)];
-        name = selected.name;
-        url = selected.url;
-      }
-
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
+      const selected = SHIPS_DB[port][Number(shipIdx)];
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v4")) || defaultMyList;
       saved.push({
         port: port,
-        name: name,
-        url: url,
+        name: selected.name,
+        url: selected.url,
         date: date || "날짜 미지정"
       });
-      localStorage.setItem("my_sunsang24_list_v3", JSON.stringify(saved));
-
-      document.getElementById("customName").value = "";
-      document.getElementById("customUrl").value = "";
+      localStorage.setItem("my_sunsang24_list_v4", JSON.stringify(saved));
       loadShips();
-      // 드롭다운 목록 갱신
-      portSelect.dispatchEvent(new Event("change"));
     }
 
     function deleteShip(index) {
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v4")) || defaultMyList;
       saved.splice(index, 1);
-      localStorage.setItem("my_sunsang24_list_v3", JSON.stringify(saved));
+      localStorage.setItem("my_sunsang24_list_v4", JSON.stringify(saved));
       loadShips();
     }
 
     function loadShips() {
-      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v3")) || defaultMyList;
+      const saved = JSON.parse(localStorage.getItem("my_sunsang24_list_v4")) || defaultMyList;
       const listEl = document.getElementById("shipList");
       listEl.innerHTML = "";
       saved.forEach((ship, index) => {
@@ -259,6 +155,7 @@
       });
     }
 
+    initShipsDB();
     loadShips();
   </script>
 </body>
